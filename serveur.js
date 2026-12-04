@@ -26,6 +26,9 @@ const FICHIERS = {   // seuls fichiers servis
   '/qrcode.js': ['qrcode.js', 'text/javascript'],
   '/liaison.js': ['liaison.js', 'text/javascript'],
   '/peerjs.min.js': ['peerjs.min.js', 'text/javascript'],
+  '/ir-salle.wav': ['ir-salle.wav', 'audio/wav'],
+  '/ir-concert.wav': ['ir-concert.wav', 'audio/wav'],
+  '/ir-theatre.wav': ['ir-theatre.wav', 'audio/wav'],
 };
 
 function adressesLocales() {

@@ -54,6 +54,7 @@
   <div id="etat" class="doux">Aucun téléphone connecté</div>
   <button id="activer">Son coupé par le navigateur<br><small>Cliquer n'importe où pour l'activer</small></button>
   <div class="sensibilite"><label>Réverbe <input type="range" id="reverbe" min="0" max="100" step="1" value="25"> <span id="vreverbe">25 %</span></label></div>
+  <div class="sensibilite"><label>Salle <select id="room"><option value="salle">Salle de musique de chambre</option><option value="concert">Salle de concert</option><option value="theatre">Théâtre d'été</option></select></label></div>
   <div class="pads">
     <div class="pad" id="p-bas" style="--c:#e8643c">GROSSE CAISSE<small>↓ Coup vers le BAS · touche B</small></div>
     <div class="pad" id="p-haut" style="--c:#e8c43c">CYMBALE<small>↑ Coup vers le HAUT · touche H</small></div>
@@ -66,10 +67,10 @@
     <div class="doux" style="margin-top:4px">Elle se règle sur le téléphone.</div>
   </div>
 </main>
-<footer class="cartouche">SEB-GYROBATTERIE · Sébastien Gay · Octobre 2026 · <a href="https://github.com/SEB102/seb-gyrobatterie#readme" target="_blank" rel="noopener">Mode d'emploi</a> · <a href="https://github.com/SEB102/seb-gyrobatterie/blob/main/LICENSE" target="_blank" rel="noopener">Licence CC BY-NC 4.0</a><br>Connexion : <a href="https://peerjs.com" target="_blank" rel="noopener">PeerJS</a> (MIT) · QR code : <a href="https://github.com/kazuhikoarase/qrcode-generator" target="_blank" rel="noopener">qrcode-generator</a> par Kazuhiko Arase (MIT)</footer>
+<footer class="cartouche">SEB-GYROBATTERIE · Sébastien Gay · Octobre 2026 · <a href="https://github.com/SEB102/seb-gyrobatterie#readme" target="_blank" rel="noopener">Mode d'emploi</a> · <a href="https://github.com/SEB102/seb-gyrobatterie/blob/main/LICENSE" target="_blank" rel="noopener">Licence CC BY-NC 4.0</a><br>Connexion : <a href="https://peerjs.com" target="_blank" rel="noopener">PeerJS</a> (MIT) · QR code : <a href="https://github.com/kazuhikoarase/qrcode-generator" target="_blank" rel="noopener">qrcode-generator</a> par Kazuhiko Arase (MIT)<br>Salles de réverbération : <a href="https://zenodo.org/records/4007388" target="_blank" rel="noopener">Detmold Spatial Room Impulse Responses</a> (Université de musique de Detmold, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> ; extraits raccourcis et rééchantillonnés)</footer>
 
 <script src="detecteur.js?v=20261023ac"></script>
-<script src="sons.js?v=20261204b"></script>
+<script src="sons.js?v=20261204c"></script>
 <script src="qrcode.js?v=20261023ac"></script>
 <script src="peerjs.min.js?v=20261023ac"></script>
 <script src="liaison.js?v=20261023ac"></script>
@@ -95,6 +96,12 @@ const sons = creerSons(ctx);
     const maj = () => { sons.reverbe(rv.value / 100); document.getElementById('vreverbe').textContent = rv.value + ' %'; };
     rv.oninput = () => { maj(); try { localStorage.setItem(cle, rv.value); } catch (e) {} };
     maj();
+  }
+  const sl = document.getElementById('room');
+  if (sl) {
+    try { const s = localStorage.getItem('seb-salle'); if (s && sl.querySelector('option[value="' + s + '"]')) sl.value = s; } catch (e) {}
+    sl.onchange = () => { sons.salle(sl.value); try { localStorage.setItem('seb-salle', sl.value); } catch (e) {} };
+    sons.salle(sl.value);
   }
 }
 function majSon() { $('activer').style.display = ctx.state === 'running' ? 'none' : ''; }
